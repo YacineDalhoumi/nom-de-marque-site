@@ -44,6 +44,25 @@ l'appel), en gardant `variable: "--font-serif"`. Les noms disponibles sont ceux 
 **Remplacer le logo texte par un vrai logo** : modifiez `components/Logo.tsx` (une balise `<Image src="/logo.svg" …/>`
 à la place du texte). Pour l'icône d'onglet, déposez `app/icon.png` et supprimez `app/icon.tsx`.
 
+### Vidéo d'ouverture
+
+À l'arrivée sur le site, une vidéo plein écran se lance (sans le son, obligatoire pour la lecture automatique sur
+téléphone), puis s'efface en fondu à la fin pour laisser apparaître le site. Le visiteur peut aussi cliquer sur
+« Entrer sur le site » ou « Passer », ou activer le son. Sur ordinateur, la vidéo portrait est centrée sur un fond flou.
+
+Réglages dans le bloc `intro` de `site.config.ts` :
+
+- `enabled: false` pour la désactiver ;
+- `frequency` : `"session"` (une fois par visite, recommandé) ou `"always"` (à chaque chargement de page) ;
+- `homeOnly: true` pour ne la montrer qu'aux visiteurs qui arrivent par l'accueil (pas par un lien produit).
+
+Pour changer de vidéo, remplacez `public/video/intro.mp4` (portrait, H.264, idéalement moins de 3 Mo) et
+`public/video/intro-poster.jpg` (sa première image, affichée pendant le chargement). Pour compresser une vidéo :
+`ffmpeg -i ma-video.mp4 -vf scale=720:-2 -c:v libx264 -crf 30 -c:a aac -b:a 80k -movflags +faststart intro.mp4`.
+
+La vidéo est automatiquement sautée pour les robots de Google et pour les personnes qui ont demandé à leur téléphone
+de réduire les animations.
+
 ---
 
 ## 3. Ajouter ou modifier un produit
@@ -130,6 +149,7 @@ Sheet… Sans cette variable, les envois sont seulement visibles dans les logs V
 
 - [ ] Choisir le nom et compléter `site.config.ts` (nom, url, contact, bloc `legal`).
 - [ ] Remplacer les images provisoires par vos photos.
+- [ ] Réexporter la vidéo d'ouverture **sans le filigrane Creatify** et remplacer `public/video/intro.mp4`.
 - [ ] Compléter les prénoms et citations des cousins (`app/notre-histoire/page.tsx`, tableau `cousins`).
 - [ ] Faire relire les pages légales (`app/mentions-legales`, `app/cgv`, `app/confidentialite`), compléter les `[ ]`.
 - [ ] Brancher Stripe et le webhook des formulaires.

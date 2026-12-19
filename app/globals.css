@@ -130,6 +130,46 @@
   transform: none;
 }
 
+/* ── Vidéo d'ouverture (components/IntroVideo.tsx) ── */
+html.intro-done #intro {
+  display: none;
+}
+html:not(.intro-done):has(#intro) body {
+  overflow: hidden;
+}
+#intro .intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+#intro .intro-backdrop {
+  display: none;
+}
+/* Écran plus large que la vidéo (ordinateur, tablette à l'horizontale) :
+   la vidéo portrait est centrée sur un fond flou */
+@media (min-aspect-ratio: 4/5) {
+  #intro .intro-video {
+    left: 50%;
+    right: auto;
+    width: auto;
+    aspect-ratio: 768 / 1376;
+    transform: translateX(-50%);
+  }
+  #intro .intro-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(40px) brightness(0.55);
+    transform: scale(1.15);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

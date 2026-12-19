@@ -5,6 +5,8 @@ import { CartProvider } from "@/lib/cart";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { IntroVideo } from "@/components/IntroVideo";
+import { introBootScript, introStartScript } from "@/lib/intro";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,8 +42,20 @@ const brandVars = Object.fromEntries(
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${serifFont.variable} ${sansFont.variable}`} style={brandVars}>
+    <html
+      lang="fr"
+      className={`${serifFont.variable} ${sansFont.variable}`}
+      style={brandVars}
+      suppressHydrationWarning // la classe « intro-done » est ajoutée avant React
+    >
       <body className="flex min-h-dvh flex-col">
+        {siteConfig.intro.enabled && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: introBootScript() }} />
+            <IntroVideo />
+            <script dangerouslySetInnerHTML={{ __html: introStartScript }} />
+          </>
+        )}
         <a
           href="#contenu"
           className="sr-only z-[60] bg-ink px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

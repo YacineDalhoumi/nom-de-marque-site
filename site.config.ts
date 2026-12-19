@@ -97,6 +97,21 @@ export const siteConfig = {
     { label: "Notre histoire", href: "/notre-histoire" },
     { label: "Contact", href: "/contact" },
   ],
+
+  /**
+   * Vidéo d'ouverture, affichée avant d'entrer sur le site.
+   * Pour la changer : remplacez public/video/intro.mp4 (format portrait
+   * conseillé, moins de 3 Mo) et intro-poster.jpg (sa première image).
+   */
+  intro: {
+    enabled: true, // false pour la désactiver
+    video: "/video/intro.mp4",
+    poster: "/video/intro-poster.jpg",
+    /** "session" : une fois par visite · "always" : à chaque chargement de page */
+    frequency: "session" as "session" | "always",
+    /** true : seulement quand on arrive par la page d'accueil */
+    homeOnly: false,
+  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;

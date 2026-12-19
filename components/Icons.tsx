@@ -56,3 +56,20 @@ export const TikTokIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M14 3c.4 2.6 2.2 4.4 5 4.6" />
   </svg>
 );
+export const SoundOnIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+  </svg>
+);
+export const SoundOffIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="M16 10l4 4M20 10l-4 4" />
+  </svg>
+);
+export const PlayIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M8 5.5v13l10.5-6.5z" />
+  </svg>
+);
