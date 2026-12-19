@@ -46,9 +46,11 @@ l'appel), en gardant `variable: "--font-serif"`. Les noms disponibles sont ceux 
 
 ### Vidéo d'ouverture
 
-À l'arrivée sur le site, une vidéo plein écran se lance (sans le son, obligatoire pour la lecture automatique sur
-téléphone), puis s'efface en fondu à la fin pour laisser apparaître le site. Le visiteur peut aussi cliquer sur
-« Entrer sur le site » ou « Passer », ou activer le son. Sur ordinateur, la vidéo portrait est centrée sur un fond flou.
+À l'arrivée sur le site, une vidéo plein écran se lance en haut de la page (sans le son, obligatoire pour la
+lecture automatique sur téléphone ; une icône permet de l'activer). Dès que le visiteur fait défiler vers le bas, la
+vidéo **se met en pause et reste figée en haut**, et le site remonte par-dessus comme un rideau. En revenant tout en
+haut, la lecture reprend. Le bouton « Entrer sur le site » fait défiler jusqu'au site. Sur ordinateur, la vidéo
+portrait est centrée sur un fond flou. Elle disparaît dès qu'on change de page.
 
 Réglages dans le bloc `intro` de `site.config.ts` :
 

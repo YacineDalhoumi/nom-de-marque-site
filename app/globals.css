@@ -134,8 +134,28 @@
 html.intro-done #intro {
   display: none;
 }
-html:not(.intro-done):has(#intro) body {
-  overflow: hidden;
+/* Ombre douce du « rideau » (le site) quand il remonte sur la vidéo */
+html:not(.intro-done):has(#intro) .site-curtain {
+  box-shadow: 0 -24px 48px rgb(0 0 0 / 0.28);
+}
+/* Petit trait animé qui invite à faire défiler */
+.intro-scroll-cue {
+  transform-origin: top;
+  animation: scroll-cue 2.2s var(--ease-soft) infinite;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
 }
 #intro .intro-video {
   position: absolute;
@@ -203,7 +223,8 @@ html:not(.intro-done):has(#intro) body {
     transition: none;
   }
   .animate-fade-in,
-  .animate-hero {
+  .animate-hero,
+  .intro-scroll-cue {
     animation: none;
   }
   *,

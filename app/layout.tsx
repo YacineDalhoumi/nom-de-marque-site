@@ -63,12 +63,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Aller au contenu
         </a>
         <CartProvider>
-          <AnnouncementBar />
-          <Header />
-          <main id="contenu" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          {/* Le site, posé au-dessus de la vidéo d'ouverture : il la recouvre au défilement */}
+          <div className="site-curtain relative z-10 flex flex-1 flex-col bg-cream">
+            <AnnouncementBar />
+            <Header />
+            <main id="contenu" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </CartProvider>
       </body>
     </html>

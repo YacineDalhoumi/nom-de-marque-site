@@ -1,7 +1,9 @@
 "use client";
 
 /**
- * Vidéo d'ouverture plein écran, jouée avant d'entrer sur le site.
+ * Vidéo d'ouverture plein écran, en haut de la page.
+ * Quand on fait défiler vers le bas, la vidéo se met en pause et reste
+ * figée en haut de l'écran ; le site remonte par-dessus comme un rideau.
  * Réglages (activation, fréquence, fichiers) : bloc `intro` de site.config.ts.
  *
  * Le script `introBootScript` (lib/intro.ts, inséré par app/layout.tsx) décide avant tout
@@ -9,53 +11,63 @@
  * mouvements réduits demandés, robot d'indexation… Il ajoute alors la
  * classe `intro-done` à <html>, ce qui masque l'intro sans clignotement.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/site.config";
-import { INTRO_SEEN_KEY as SEEN_KEY } from "@/lib/intro";
+import { INTRO_SEEN_KEY } from "@/lib/intro";
 import { PlayIcon, SoundOffIcon, SoundOnIcon } from "./Icons";
 
-const FADE_MS = 900;
+/** Au-delà de cette part de l'écran défilée, la vidéo se fige. */
+const FREEZE_AT = 0.06;
 
 export function IntroVideo() {
   const { intro, name } = siteConfig;
+  const pathname = usePathname();
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const enterRef = useRef<HTMLButtonElement>(null);
-  const [phase, setPhase] = useState<"show" | "leaving" | "gone">("show");
+  const [firstPath] = useState(pathname);
   const [muted, setMuted] = useState(true);
   const [blocked, setBlocked] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  const leave = useCallback(() => {
+  // L'intro n'appartient qu'à la première page vue : on la retire dès qu'on change de page
+  const gone = pathname !== firstPath;
+
+  useEffect(() => {
+    if (gone || document.documentElement.classList.contains("intro-done")) return;
+    const v = videoRef.current;
+    if (!v) return;
+
+    // Une fois montrée, elle compte comme vue pour toute la visite
     try {
-      sessionStorage.setItem(SEEN_KEY, "1");
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {
       /* stockage indisponible */
     }
-    setPhase("leaving");
-    setTimeout(() => {
-      videoRef.current?.pause();
-      document.documentElement.classList.add("intro-done");
-      setPhase("gone");
-    }, FADE_MS);
-  }, []);
 
-  useEffect(() => {
-    if (document.documentElement.classList.contains("intro-done")) return;
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.ended) {
-      leave();
-      return;
-    }
-    if (v.paused) {
+    const frozen = () => window.scrollY > window.innerHeight * FREEZE_AT;
+    if (v.paused && !v.ended && !frozen()) {
       v.muted = true;
       v.play().catch(() => setBlocked(true));
     }
-    enterRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [leave]);
+
+    // Défilement : on fige la vidéo, et on la relance si l'on revient tout en haut
+    const onScroll = () => {
+      if (frozen()) {
+        if (!v.paused) v.pause();
+      } else if (window.scrollY <= 2 && v.paused && !v.ended) {
+        v.play().catch(() => {});
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [gone]);
+
+  useEffect(() => {
+    if (gone) document.documentElement.classList.add("intro-done");
+  }, [gone]);
+
+  if (gone) return null;
 
   function toggleSound() {
     const v = videoRef.current;
@@ -68,21 +80,21 @@ export function IntroVideo() {
     videoRef.current
       ?.play()
       .then(() => setBlocked(false))
-      .catch(() => leave());
+      .catch(() => {});
   }
 
-  if (phase === "gone") return null;
+  function enterSite() {
+    const h = sectionRef.current?.offsetHeight ?? window.innerHeight;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: h, behavior: smooth ? "smooth" : "auto" });
+  }
 
   return (
-    <div
+    <section
       id="intro"
-      role="dialog"
-      aria-modal="true"
+      ref={sectionRef}
       aria-label={`Bienvenue chez ${name}`}
-      className={`fixed inset-0 z-[100] overflow-hidden bg-ink text-cream transition-opacity ease-soft ${
-        phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"
-      }`}
-      style={{ transitionDuration: `${FADE_MS}ms` }}
+      className="sticky top-0 z-0 h-[100svh] shrink-0 overflow-hidden bg-ink text-cream"
     >
       {/* Fond flou (visible sur écran large, autour de la vidéo portrait) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -97,12 +109,12 @@ export function IntroVideo() {
         muted
         playsInline
         preload="none"
-        onEnded={leave}
         onPlaying={() => setBlocked(false)}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
           if (v.duration) setProgress(v.currentTime / v.duration);
         }}
+        onEnded={() => setProgress(1)}
         aria-hidden="true"
       />
 
@@ -110,7 +122,7 @@ export function IntroVideo() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/50 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink/70 to-transparent" />
 
-      {/* Haut : son · logo · passer */}
+      {/* Haut : son · logo */}
       <div className="absolute inset-x-0 top-0 grid grid-cols-[1fr_auto_1fr] items-center px-5 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-8">
         <div>
           <button
@@ -126,15 +138,7 @@ export function IntroVideo() {
         <p className="font-serif text-[1.05rem] font-medium uppercase leading-none tracking-logo sm:text-[1.2rem]">
           <span className="pl-[0.32em]">{name}</span>
         </p>
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={leave}
-            className="-mr-2 p-2 text-[0.7rem] uppercase tracking-label transition-opacity hover:opacity-70"
-          >
-            Passer
-          </button>
-        </div>
+        <div />
       </div>
 
       {/* Lecture automatique refusée (ex. iPhone en mode économie d'énergie) */}
@@ -149,9 +153,9 @@ export function IntroVideo() {
         </button>
       )}
 
-      {/* Bas : entrer + progression */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-7 px-5 pb-[max(2rem,env(safe-area-inset-bottom))]">
-        <button ref={enterRef} type="button" onClick={leave} className="btn btn-light">
+      {/* Bas : entrer + progression + invitation à défiler */}
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-6 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <button type="button" onClick={enterSite} className="btn btn-light">
           Entrer sur le site
         </button>
         <div className="h-px w-full max-w-xs bg-cream/25" aria-hidden="true">
@@ -160,7 +164,8 @@ export function IntroVideo() {
             style={{ width: `${progress * 100}%` }}
           />
         </div>
+        <span aria-hidden="true" className="intro-scroll-cue block h-8 w-px bg-cream/60" />
       </div>
-    </div>
+    </section>
   );
 }
