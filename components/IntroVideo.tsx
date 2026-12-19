@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/site.config";
 import { INTRO_SEEN_KEY } from "@/lib/intro";
 import { PlayIcon, SoundOffIcon, SoundOnIcon } from "./Icons";
+import { LogoMark } from "./Logo";
 
 /** Au-delà de cette part de l'écran défilée, la vidéo se fige. */
 const FREEZE_AT = 0.06;
@@ -136,9 +137,7 @@ export function IntroVideo() {
             {muted ? <SoundOffIcon width={22} height={22} /> : <SoundOnIcon width={22} height={22} />}
           </button>
         </div>
-        <p className="font-serif text-[1.05rem] font-medium uppercase leading-none tracking-logo sm:text-[1.2rem]">
-          <span className="pl-[0.32em]">{name}</span>
-        </p>
+        <LogoMark className="h-12 sm:h-16" />
         <div />
       </div>
 

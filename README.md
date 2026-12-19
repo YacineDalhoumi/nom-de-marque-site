@@ -1,4 +1,4 @@
-# NOM DE MARQUE — site e-commerce
+# Maison Saint-Clair Paris — site e-commerce
 
 Site de prêt-à-porter classique, construit avec **Next.js 16** (App Router), **Tailwind CSS 4** et **TypeScript**.
 Mobile d'abord, pages générées à l'avance (très rapides), SEO de base et accessibilité intégrés.
@@ -25,7 +25,9 @@ Pour tester la version de production : `npm run build` puis `npm start`.
 
 | Je veux changer… | Où, dans `site.config.ts` |
 | --- | --- |
-| Le nom de la marque | `name: "NOM DE MARQUE"` |
+| Le nom de la marque | `name: "Maison Saint-Clair Paris"` |
+| Le logo | `logo` (fichier `public/brand/logo.svg`) |
+| Les initiales de l'icône d'onglet | `monogram` |
 | Le slogan / la phrase d'accroche | `slogan` et `tagline` |
 | Les couleurs | bloc `colors` (cream, sand, ink, accent…) |
 | Les polices | les deux appels `Cormorant_Garamond(...)` et `Manrope(...)` en haut du fichier |
@@ -41,29 +43,12 @@ Le nom se met à jour partout : logo, onglets, pages légales, données Google, 
 l'appel), en gardant `variable: "--font-serif"`. Les noms disponibles sont ceux de
 [Google Fonts](https://fonts.google.com), avec des `_` à la place des espaces.
 
-**Remplacer le logo texte par un vrai logo** : modifiez `components/Logo.tsx` (une balise `<Image src="/logo.svg" …/>`
-à la place du texte). Pour l'icône d'onglet, déposez `app/icon.png` et supprimez `app/icon.tsx`.
-
-### Vidéo d'ouverture
-
-À l'arrivée sur le site, une vidéo plein écran se lance en haut de la page (sans le son, obligatoire pour la
-lecture automatique sur téléphone ; une icône permet de l'activer). Dès que le visiteur fait défiler vers le bas, la
-vidéo **se met en pause et reste figée en haut**, et le site remonte par-dessus comme un rideau. En revenant tout en
-haut, la lecture reprend (depuis le début si elle était terminée). Le bouton « Entrer sur le site » fait défiler jusqu'au site. Sur ordinateur, la vidéo
-portrait est centrée sur un fond flou. Elle disparaît dès qu'on change de page.
-
-Réglages dans le bloc `intro` de `site.config.ts` :
-
-- `enabled: false` pour la désactiver ;
-- `frequency` : `"always"` (à chaque chargement de page, réglage actuel) ou `"session"` (une fois par visite) ;
-- `homeOnly: true` pour ne la montrer qu'aux visiteurs qui arrivent par l'accueil (pas par un lien produit).
-
-Pour changer de vidéo, remplacez `public/video/intro.mp4` (portrait, H.264, idéalement moins de 3 Mo) et
-`public/video/intro-poster.jpg` (sa première image, affichée pendant le chargement). Pour compresser une vidéo :
-`ffmpeg -i ma-video.mp4 -vf scale=720:-2 -c:v libx264 -crf 30 -c:a aac -b:a 80k -movflags +faststart intro.mp4`.
-
-La vidéo est automatiquement sautée pour les robots de Google et pour les personnes qui ont demandé à leur téléphone
-de réduire les animations.
+**Le logo** est le fichier `public/brand/logo.svg` (version vectorisée de votre logo, dont l'original est
+`public/brand/logo-original.jpg` ; `logo-noir.svg` est une version noire pour vos autres usages). Il prend
+automatiquement la couleur du fond : noir sur le site, crème sur la vidéo et dans le pied de page. Pour le changer,
+remplacez le fichier SVG (une seule couleur, fond transparent) et ajustez `logo.ratio` (largeur ÷ hauteur) dans
+`site.config.ts`. Sa taille se règle dans `components/Header.tsx`, `components/Footer.tsx` et
+`components/IntroVideo.tsx` (classes `h-10`, `h-14`…).
 
 ---
 

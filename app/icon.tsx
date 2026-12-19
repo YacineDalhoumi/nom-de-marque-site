@@ -4,7 +4,7 @@ import { siteConfig } from "@/site.config";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** Icône d'onglet : l'initiale de la marque (remplacez par votre logo : app/icon.png). */
+/** Icône d'onglet : le monogramme de la marque (site.config.ts → monogram). Pour une image : app/icon.png. */
 export default function Icon() {
   return new ImageResponse(
     <div
@@ -16,11 +16,12 @@ export default function Icon() {
         justifyContent: "center",
         background: siteConfig.colors.accent,
         color: siteConfig.colors.cream,
-        fontSize: 40,
+        fontSize: 30,
+        letterSpacing: "0.04em",
         fontFamily: "serif",
       }}
     >
-      {siteConfig.name.charAt(0)}
+      {siteConfig.monogram}
     </div>,
     size,
   );

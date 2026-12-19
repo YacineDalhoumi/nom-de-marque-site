@@ -35,7 +35,7 @@ export function Footer() {
     <footer className="mt-auto bg-ink text-cream">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)] md:py-20">
         <div className="space-y-6">
-          <Logo />
+          <Logo className="h-14" />
           <p className="max-w-xs text-sm leading-relaxed text-cream/60">
             Une maison de famille depuis {siteConfig.foundedYear}. {siteConfig.tagline}
           </p>
