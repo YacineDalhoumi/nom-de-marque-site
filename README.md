@@ -1,4 +1,4 @@
-# Maison Saint-Clair Paris — site e-commerce
+# Maison Saint-Louis Paris — site e-commerce
 
 Site de prêt-à-porter classique, construit avec **Next.js 16** (App Router), **Tailwind CSS 4** et **TypeScript**.
 Mobile d'abord, pages générées à l'avance (très rapides), SEO de base et accessibilité intégrés.
@@ -25,7 +25,7 @@ Pour tester la version de production : `npm run build` puis `npm start`.
 
 | Je veux changer… | Où, dans `site.config.ts` |
 | --- | --- |
-| Le nom de la marque | `name: "Maison Saint-Clair Paris"` |
+| Le nom de la marque | `name: "Maison Saint-Louis Paris"` |
 | Le logo | `logo` (fichier `public/brand/logo.svg`) |
 | Les initiales de l'icône d'onglet | `monogram` |
 | Le slogan / la phrase d'accroche | `slogan` et `tagline` |
@@ -43,8 +43,8 @@ Le nom se met à jour partout : logo, onglets, pages légales, données Google, 
 l'appel), en gardant `variable: "--font-serif"`. Les noms disponibles sont ceux de
 [Google Fonts](https://fonts.google.com), avec des `_` à la place des espaces.
 
-**Le logo** est le fichier `public/brand/logo.svg` (version vectorisée de votre logo, dont l'original est
-`public/brand/logo-original.jpg` ; `logo-noir.svg` est une version noire pour vos autres usages). Il prend
+**Le logo** est le fichier `public/brand/logo.svg` (version vectorisée de votre logo ; `logo-noir.svg` est une
+version noire pour vos autres usages). Il prend
 automatiquement la couleur du fond : noir sur le site, crème sur la vidéo et dans le pied de page. Pour le changer,
 remplacez le fichier SVG (une seule couleur, fond transparent) et ajustez `logo.ratio` (largeur ÷ hauteur) dans
 `site.config.ts`. Sa taille se règle dans `components/Header.tsx`, `components/Footer.tsx` et

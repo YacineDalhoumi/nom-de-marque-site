@@ -31,15 +31,15 @@ export const sansFont = Manrope({
 /* ── 2. Identité, couleurs, contenu ─────────────────────────── */
 export const siteConfig = {
   /** Nom de la marque (titres d'onglets, SEO, mentions légales…) */
-  name: "Maison Saint-Clair Paris",
+  name: "Maison Saint-Louis Paris",
   /**
    * Logo : fichier SVG dans /public/brand/. Il est affiché en « masque » :
    * sa couleur s'adapte au fond (noir sur clair, crème sur la vidéo et le pied de page).
    * `ratio` = largeur ÷ hauteur du logo (à ajuster si vous changez de fichier).
    */
-  logo: { src: "/brand/logo.svg", ratio: 4696 / 1372 },
+  logo: { src: "/brand/logo.svg", ratio: 4531 / 1371 },
   /** Initiales de l'icône d'onglet */
-  monogram: "SC",
+  monogram: "SL",
   /** Slogan affiché sur la grande image d'accueil */
   slogan: "Des vêtements qu'on se transmet.",
   /** Phrase courte sous le slogan */
@@ -48,7 +48,7 @@ export const siteConfig = {
   description:
     "Maison de prêt-à-porter fondée par une famille de cousins. Chemises, maille, pantalons et vestes classiques, sobres et durables.",
   /** Adresse du site une fois en ligne (sans « / » final) */
-  url: "https://www.maisonsaintclair.fr", // adresse provisoire, à confirmer
+  url: "https://www.maisonsaintlouis.fr", // adresse provisoire, à confirmer
   /** Année de création, affichée dans « Notre histoire » et le pied de page */
   foundedYear: 2026,
   locale: "fr_FR",
@@ -68,15 +68,15 @@ export const siteConfig = {
   },
 
   contact: {
-    email: "bonjour@maisonsaintclair.fr", // à confirmer
+    email: "bonjour@maisonsaintlouis.fr", // à confirmer
     phone: "+33 1 23 45 67 89",
     address: "12 rue de la Maison, 75003 Paris",
     hours: "Du lundi au vendredi, de 9 h 30 à 18 h",
   },
 
   social: {
-    instagram: "https://www.instagram.com/maisonsaintclair", // à vérifier
-    tiktok: "https://www.tiktok.com/@maisonsaintclair", // à vérifier
+    instagram: "https://www.instagram.com/maisonsaintlouis", // à vérifier
+    tiktok: "https://www.tiktok.com/@maisonsaintlouis", // à vérifier
   },
 
   /** Règles de livraison affichées et appliquées dans le panier */
@@ -90,7 +90,7 @@ export const siteConfig = {
 
   /** Société éditrice (pages légales) : à compléter */
   legal: {
-    company: "Maison Saint-Clair SAS", // raison sociale à confirmer
+    company: "Maison Saint-Louis SAS", // raison sociale à confirmer
     capital: "[capital social] €",
     rcs: "RCS Paris [numéro]",
     siret: "[SIRET]",
