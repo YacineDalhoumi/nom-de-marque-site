@@ -38,7 +38,7 @@ export function IntroVideo() {
     const v = videoRef.current;
     if (!v) return;
 
-    // Une fois montrée, elle compte comme vue pour toute la visite
+    // Mémorise qu'elle a été vue (utile seulement avec frequency: "session")
     try {
       sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {
@@ -55,7 +55,8 @@ export function IntroVideo() {
     const onScroll = () => {
       if (frozen()) {
         if (!v.paused) v.pause();
-      } else if (window.scrollY <= 2 && v.paused && !v.ended) {
+      } else if (window.scrollY <= 2 && v.paused) {
+        if (v.ended) v.currentTime = 0; // terminée : on la relance depuis le début
         v.play().catch(() => {});
       }
     };

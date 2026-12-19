@@ -108,7 +108,7 @@ export const siteConfig = {
     video: "/video/intro.mp4",
     poster: "/video/intro-poster.jpg",
     /** "session" : une fois par visite · "always" : à chaque chargement de page */
-    frequency: "session" as "session" | "always",
+    frequency: "always" as "session" | "always",
     /** true : seulement quand on arrive par la page d'accueil */
     homeOnly: false,
   },

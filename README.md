@@ -49,13 +49,13 @@ l'appel), en gardant `variable: "--font-serif"`. Les noms disponibles sont ceux 
 À l'arrivée sur le site, une vidéo plein écran se lance en haut de la page (sans le son, obligatoire pour la
 lecture automatique sur téléphone ; une icône permet de l'activer). Dès que le visiteur fait défiler vers le bas, la
 vidéo **se met en pause et reste figée en haut**, et le site remonte par-dessus comme un rideau. En revenant tout en
-haut, la lecture reprend. Le bouton « Entrer sur le site » fait défiler jusqu'au site. Sur ordinateur, la vidéo
+haut, la lecture reprend (depuis le début si elle était terminée). Le bouton « Entrer sur le site » fait défiler jusqu'au site. Sur ordinateur, la vidéo
 portrait est centrée sur un fond flou. Elle disparaît dès qu'on change de page.
 
 Réglages dans le bloc `intro` de `site.config.ts` :
 
 - `enabled: false` pour la désactiver ;
-- `frequency` : `"session"` (une fois par visite, recommandé) ou `"always"` (à chaque chargement de page) ;
+- `frequency` : `"always"` (à chaque chargement de page, réglage actuel) ou `"session"` (une fois par visite) ;
 - `homeOnly: true` pour ne la montrer qu'aux visiteurs qui arrivent par l'accueil (pas par un lien produit).
 
 Pour changer de vidéo, remplacez `public/video/intro.mp4` (portrait, H.264, idéalement moins de 3 Mo) et
