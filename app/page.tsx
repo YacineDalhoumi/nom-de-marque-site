@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
-import { getFeaturedProducts } from "@/data/products";
+import { getActiveCategories, getFeaturedProducts } from "@/data/products";
 import { ProductGrid } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -13,12 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const collectionLinks = [
-  { label: "Chemises", href: "/boutique?categorie=chemises" },
-  { label: "Maille", href: "/boutique?categorie=maille" },
-  { label: "Pantalons", href: "/boutique?categorie=pantalons" },
-  { label: "Vestes", href: "/boutique?categorie=vestes" },
-];
+// Liens vers les catégories qui ont des produits
+const collectionLinks = getActiveCategories().map((c) => ({ label: c.label, href: `/boutique?categorie=${c.slug}` }));
 
 const promises = [
   { title: "Des matières naturelles", text: "Laine mérinos, coton biologique, lin européen : choisies pour durer." },
@@ -124,7 +120,7 @@ export default function HomePage() {
               vêtements assez bien pensés pour qu&apos;on ait envie de se les transmettre.
             </p>
             <p className="mt-6 font-serif text-2xl italic leading-snug text-accent">
-              « Chaque pièce porte le prénom de l&apos;un des nôtres. »
+              « Ce qu« Chaque pièce porte le prénom de l&apos;un des nôtres. »apos;on porte ensemble, on finit par se le transmettre. »
             </p>
             <Link href="/notre-histoire" className="btn btn-outline mt-10">
               Lire notre histoire

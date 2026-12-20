@@ -95,8 +95,7 @@ export default function StoryPage() {
             dans la mode jetable.
           </p>
           <p>
-            En {siteConfig.foundedYear}, nous avons décidé de les faire nous-mêmes. Chaque pièce porte le prénom de
-            l&apos;un des nôtres : Armand, Lucien, Simone… C&apos;est notre façon de rappeler d&apos;où nous venons.
+            En {siteConfig.foundedYear}, nous avons décidé de les faire nous-mêmes, sans oublier d&apos;où nous venons.
           </p>
         </Reveal>
       </section>

@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { categories, products, type CategorySlug } from "@/data/products";
+import { getActiveCategories, products, type CategorySlug } from "@/data/products";
 import { ProductGrid } from "./ProductCard";
 import { CloseIcon, PlusIcon, MinusIcon } from "./Icons";
 
@@ -75,7 +75,7 @@ export function ShopView() {
               Tout voir
             </button>
           </li>
-          {categories.map((c) => (
+          {getActiveCategories().map((c) => (
             <li key={c.slug}>
               <button
                 type="button"

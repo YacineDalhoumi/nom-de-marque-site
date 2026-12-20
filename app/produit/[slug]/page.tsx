@@ -144,12 +144,14 @@ export default async function ProductPage({ params }: PageProps<"/produit/[slug]
         </div>
       </ProductColorProvider>
 
-      <section className="container-page py-20 sm:py-28">
-        <Reveal>
-          <h2 className="mb-10 text-center text-4xl sm:text-5xl">Vous aimerez aussi</h2>
-          <ProductGrid products={related} />
-        </Reveal>
-      </section>
+      {related.length > 0 && (
+        <section className="container-page py-20 sm:py-28">
+          <Reveal>
+            <h2 className="mb-10 text-center text-4xl sm:text-5xl">Vous aimerez aussi</h2>
+            <ProductGrid products={related} />
+          </Reveal>
+        </section>
+      )}
     </>
   );
 }

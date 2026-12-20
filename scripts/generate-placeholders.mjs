@@ -196,20 +196,8 @@ function productSvg({ kind, fill, bg, variant }) {
   </svg>`;
 }
 
-const KIND = {
-  armand: "shirt",
-  baptiste: "shirt",
-  victor: "overshirt",
-  lucien: "sweater",
-  henri: "sweat",
-  leon: "cardigan",
-  jules: "polo",
-  paul: "tshirt",
-  emile: "jacket",
-  marcel: "trousers",
-  gustave: "trousers",
-  simone: "scarf",
-};
+/** Forme du dessin provisoire par produit (sinon déduite de la catégorie), ex. { "chemise-rayee": "shirt" } */
+const KIND = {};
 
 async function write(file, svg, quality = 82) {
   if (!FORCE && fs.existsSync(file)) return false;
@@ -230,7 +218,11 @@ for (const p of products) {
     { variant: 3, fill: c2, bg: BGS[2] },
   ];
   for (const v of variants) {
-    const file = path.join(OUT_PRODUCTS, `${p.slug}-${v.variant}.jpg`);
+    // On ne crée une image provisoire que pour les photos déclarées dans data/products.ts
+    const src = p.images[v.variant - 1];
+    if (!src) continue;
+    const file = path.join(ROOT, "public", src);
+    if (fs.existsSync(file)) continue; // ne jamais écraser une vraie photo, même avec --force
     if (await write(file, productSvg({ kind, ...v }))) count++;
   }
 }
