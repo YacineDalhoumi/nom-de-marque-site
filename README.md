@@ -81,21 +81,25 @@ Les produits sont dans **`data/products.ts`**.
 Le produit apparaît automatiquement dans la boutique, les filtres, le plan du site et Google.
 Catégories : liste `categories` en haut du même fichier. Guide des tailles : `components/SizeGuide.tsx`.
 
-### Remplacer les images provisoires
+### Photos du site
 
-Les images actuelles sont des dessins provisoires. Pour mettre vos photos, **remplacez simplement les fichiers en
-gardant le même nom** :
+- `public/images/products/` : photos produits, **format portrait 4:5** (ex. 1200 × 1500 px). Leurs chemins sont
+  indiqués dans `data/products.ts`.
+- `public/images/editorial/` : images d'ambiance, faites pour l'instant à partir des photos du Sweat Love.
+  - `ouverture-ordi.jpg` (paysage, ex. 2400 × 1500) et `ouverture-mobile.jpg` (portrait 4:5) : image d'ouverture
+    de l'accueil, une version pour ordinateur et une pour téléphone.
+  - `accueil-collection.jpg`, `accueil-histoire.jpg` (portrait 4:5) : accueil.
+  - `histoire-bandeau.jpg` (très large, ex. 3600 × 1500) et `histoire-valeurs.jpg` (portrait 4:5) : page Notre histoire.
 
-- `public/images/products/<slug>-1.jpg`, `-2.jpg`, `-3.jpg` : photos produits, **format portrait 4:5**
-  (ex. 1600 × 2000 px).
-- `public/images/editorial/` : `hero.jpg` (image d'ouverture, paysage, ex. 2400 × 1600), `collection.jpg`,
-  `histoire.jpg`, `valeurs.jpg` (portrait 4:5), `atelier.jpg` (paysage), `cousin-1.jpg` à `cousin-4.jpg` (portraits 4:5).
+Pour changer une image : remplacez le fichier **sous un nouveau nom** et mettez ce nom à jour dans la page
+(`app/page.tsx` ou `app/notre-histoire/page.tsx`). Un nouveau nom évite que les navigateurs gardent l'ancienne
+image en mémoire.
 
 Pas besoin de compresser vos photos : Next.js les redimensionne et les convertit (AVIF/WebP) automatiquement.
 Envoyez-les en JPG de bonne qualité, idéalement moins de 3 Mo chacune.
-Si une image ne change pas en local après remplacement, supprimez le dossier `.next/cache/images` et relancez.
 
-`npm run placeholders` régénère les images provisoires manquantes (utile si vous ajoutez un produit sans photo).
+`npm run placeholders` crée un dessin provisoire pour un produit dont les photos manquent encore. Il n'écrase jamais
+une vraie photo.
 
 ---
 
@@ -149,9 +153,7 @@ Sheet… Sans cette variable, les envois sont seulement visibles dans les logs V
 ## 7. À faire avant l'ouverture
 
 - [ ] Choisir le nom et compléter `site.config.ts` (nom, url, contact, bloc `legal`).
-- [ ] Remplacer les images provisoires par vos photos.
 - [ ] Réexporter la vidéo d'ouverture **sans le filigrane Creatify** et remplacer `public/video/intro.mp4`.
-- [ ] Compléter les prénoms et citations des cousins (`app/notre-histoire/page.tsx`, tableau `cousins`).
 - [ ] Faire relire les pages légales (`app/mentions-legales`, `app/cgv`, `app/confidentialite`), compléter les `[ ]`.
 - [ ] Brancher Stripe et le webhook des formulaires.
 - [ ] Déclarer le site dans [Google Search Console](https://search.google.com/search-console) avec `/sitemap.xml`.

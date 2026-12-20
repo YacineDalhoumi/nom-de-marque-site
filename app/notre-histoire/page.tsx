@@ -11,34 +11,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/notre-histoire" },
 };
 
-/** Les cousins : remplacez prénoms, rôles, citations et photos. */
-const cousins = [
-  {
-    name: "[Prénom]",
-    role: "Le style et les collections",
-    quote: "Je dessine les pièces que j'aurais voulu trouver quand j'avais quinze ans.",
-    image: "/images/editorial/cousin-1.jpg",
-  },
-  {
-    name: "[Prénom]",
-    role: "La production",
-    quote: "Je suis chaque pièce, de l'échantillon jusqu'au carton d'expédition.",
-    image: "/images/editorial/cousin-2.jpg",
-  },
-  {
-    name: "[Prénom]",
-    role: "Les réseaux et vous",
-    quote: "Je réponds à chacun de vos messages, en DM comme par e-mail.",
-    image: "/images/editorial/cousin-3.jpg",
-  },
-  {
-    name: "[Prénom]",
-    role: "Les comptes et la logistique",
-    quote: "Quelqu'un devait bien vérifier que tout arrive à l'heure. C'est moi.",
-    image: "/images/editorial/cousin-4.jpg",
-  },
-];
-
 const values = [
   {
     title: "L'esprit de famille",
@@ -68,8 +40,8 @@ export default function StoryPage() {
 
       <Reveal className="relative aspect-[4/3] w-full overflow-hidden bg-sand sm:aspect-[16/7]">
         <Image
-          src="/images/editorial/atelier.jpg"
-          alt="Bobines de fil de laine dans les couleurs de la collection"
+          src="/images/editorial/histoire-bandeau.jpg"
+          alt="Le Sweat Love porté en noir et en blanc"
           fill
           preload
           sizes="100vw"
@@ -100,40 +72,12 @@ export default function StoryPage() {
         </Reveal>
       </section>
 
-      {/* ── Les cousins ────────────────────────────────── */}
-      <section className="bg-sand py-20 sm:py-28">
-        <div className="container-page">
-          <Reveal className="mb-14 text-center">
-            <p className="eyebrow mb-5 text-muted">Les fondateurs</p>
-            <h2 className="text-4xl sm:text-5xl">Les cousins</h2>
-          </Reveal>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
-            {cousins.map((c, i) => (
-              <Reveal as="li" key={c.image} delay={i * 100}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-cream">
-                  <Image
-                    src={c.image}
-                    alt={`Portrait de ${c.name}`}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                <h3 className="mt-5 text-2xl">{c.name}</h3>
-                <p className="eyebrow mt-1 text-muted">{c.role}</p>
-                <p className="mt-3 font-serif text-lg italic leading-snug text-ink/80">« {c.quote} »</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* ── Nos valeurs ────────────────────────────────── */}
       <section className="container-page grid gap-12 py-20 sm:py-28 md:grid-cols-2 md:gap-20">
         <Reveal className="relative hidden aspect-[4/5] overflow-hidden bg-sand md:block">
           <Image
-            src="/images/editorial/valeurs.jpg"
-            alt="Chemise bleu ciel posée sur un chino beige"
+            src="/images/editorial/histoire-valeurs.jpg"
+            alt="Le Sweat Love blanc de dos, avec son grand cœur d'étiquettes cousues"
             fill
             sizes="50vw"
             className="object-cover"

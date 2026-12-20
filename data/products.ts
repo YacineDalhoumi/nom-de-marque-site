@@ -84,7 +84,7 @@ export const products: Product[] = [
       "Love, c'est notre première pièce, et elle parle de ce qui nous lie. Un sweat à capuche ample et doux, avec un petit carré brodé d'un cœur sur la poitrine. Dans le dos, des dizaines d'étiquettes cousues dessinent un grand cœur, comme des mots qu'on se laisse entre cousins.",
     composition: "70 % coton, 30 % polyester",
     details: [
-      "Capuche doublée, poche kangourou",
+      "Capuche, poche kangourou",
       "Patch cœur sur la poitrine",
       "Grand cœur d'étiquettes cousues dans le dos",
       "Bords côtes aux poignets et à la taille",

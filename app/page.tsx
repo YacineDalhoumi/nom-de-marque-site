@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
@@ -34,6 +34,21 @@ const promises = [
 export default function HomePage() {
   const featured = getFeaturedProducts();
 
+  // Image d'ouverture : deux photos côte à côte sur ordinateur, une seule en portrait sur mobile
+  const heroAlt = "Le Sweat Love, porté";
+  const {
+    props: { srcSet: heroDesktop },
+  } = getImageProps({ alt: heroAlt, fill: true, sizes: "100vw", src: "/images/editorial/ouverture-ordi.jpg" });
+  const {
+    props: { srcSet: heroMobile, ...heroImg },
+  } = getImageProps({
+    alt: heroAlt,
+    fill: true,
+    sizes: "100vw",
+    fetchPriority: "high",
+    src: "/images/editorial/ouverture-mobile.jpg",
+  });
+
   return (
     <>
       <JsonLd
@@ -50,16 +65,16 @@ export default function HomePage() {
 
       {/* ── 1. Ouverture ─────────────────────────────────── */}
       <section className="relative h-[calc(100svh-6rem)] min-h-[560px] overflow-hidden bg-accent sm:h-[calc(100svh-7.5rem)]">
-        <Image
-          src="/images/editorial/hero.jpg"
-          alt="Veste de travail écrue et pull marine posés à plat"
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="animate-hero object-cover object-[88%_50%] md:object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent md:bg-gradient-to-r md:from-ink/50 md:via-ink/10" />
+        <picture>
+          <source media="(min-width: 768px)" srcSet={heroDesktop} />
+          <img
+            {...heroImg}
+            srcSet={heroMobile}
+            alt={heroAlt}
+            className="animate-hero object-cover object-[50%_30%] md:object-[50%_25%]"
+          />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent md:bg-gradient-to-r md:from-ink/75 md:via-ink/30" />
         <div className="container-page relative flex h-full flex-col justify-end pb-14 text-cream sm:pb-20">
           <p className="eyebrow animate-fade-in mb-5 text-cream/80">Première collection</p>
           <h1 className="animate-fade-in max-w-3xl text-[2.9rem] leading-[1] [animation-delay:200ms] sm:text-7xl lg:text-8xl">
@@ -83,8 +98,8 @@ export default function HomePage() {
       <section className="container-page grid items-center gap-10 py-20 sm:py-28 md:grid-cols-2 md:gap-16 lg:gap-24">
         <Reveal className="relative aspect-[4/5] overflow-hidden bg-sand">
           <Image
-            src="/images/editorial/collection.jpg"
-            alt="Pile de pulls pliés dans les couleurs de la collection"
+            src="/images/editorial/accueil-collection.jpg"
+            alt="Le Sweat Love blanc de dos, avec son grand cœur d'étiquettes cousues"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -133,8 +148,8 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={150} className="relative order-1 aspect-[4/5] overflow-hidden md:order-2">
             <Image
-              src="/images/editorial/histoire.jpg"
-              alt="Quatre vêtements suspendus côte à côte sur un portant"
+              src="/images/editorial/accueil-histoire.jpg"
+              alt="Le Sweat Love noir, porté de face"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"

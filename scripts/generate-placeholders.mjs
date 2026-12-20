@@ -1,11 +1,10 @@
 /**
- * Génère des images provisoires (dessins « à plat » des vêtements)
- * dans /public/images. À remplacer par vos vraies photos, en gardant
- * les mêmes noms de fichiers — ou en changeant les chemins dans
- * data/products.ts.
+ * Génère une image provisoire (dessin « à plat » du vêtement) pour
+ * chaque photo produit déclarée dans data/products.ts mais absente
+ * de /public. Utile pour mettre un produit en ligne avant d'avoir
+ * ses photos. N'écrase jamais une image existante.
  *
  * Usage : npm run placeholders
- * (n'écrase pas une image existante, sauf avec --force)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,11 +13,8 @@ import { products } from "../data/products.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_PRODUCTS = path.join(ROOT, "public/images/products");
-const OUT_EDITO = path.join(ROOT, "public/images/editorial");
-const FORCE = process.argv.includes("--force");
 
 fs.mkdirSync(OUT_PRODUCTS, { recursive: true });
-fs.mkdirSync(OUT_EDITO, { recursive: true });
 
 /* ── Couleurs ─────────────────────────────────────────────── */
 const hexToRgb = (h) => {
@@ -200,7 +196,6 @@ function productSvg({ kind, fill, bg, variant }) {
 const KIND = {};
 
 async function write(file, svg, quality = 82) {
-  if (!FORCE && fs.existsSync(file)) return false;
   await sharp(Buffer.from(svg)).jpeg({ quality, mozjpeg: true }).toFile(file);
   return true;
 }
@@ -222,126 +217,11 @@ for (const p of products) {
     const src = p.images[v.variant - 1];
     if (!src) continue;
     const file = path.join(ROOT, "public", src);
-    if (fs.existsSync(file)) continue; // ne jamais écraser une vraie photo, même avec --force
+    if (fs.existsSync(file)) continue; // ne jamais écraser une vraie photo
     if (await write(file, productSvg({ kind, ...v }))) count++;
   }
 }
 
-/* ── Images éditoriales ───────────────────────────────────── */
-function scene(w, h, bg, inner) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-    ${defs()}${foldGradient}${background(w, h, bg)}${inner}</svg>`;
-}
-const place = (kind, fill, x, y, s, r = 0) =>
-  `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-600 -750)">${garmentGroup(kind, fill)}</g>`;
-
-function foldedStack(x, y, colors, width = 760) {
-  return colors
-    .map((c, i) => {
-      const yy = y - i * 118;
-      const off = (i % 2 ? 1 : -1) * 10;
-      const st = lineColor(c);
-      return `<g filter="url(#shadow)"><rect x="${x - width / 2 + off}" y="${yy}" width="${width}" height="112" rx="18" fill="${c}"/></g>
-        <rect x="${x - width / 2 + off}" y="${yy}" width="${width}" height="112" rx="18" fill="url(#fold)"/>
-        <path d="M ${x - width / 2 + off + 40} ${yy + 22} L ${x + width / 2 + off - 40} ${yy + 22}" stroke="${st}" stroke-width="2" opacity="0.5"/>`;
-    })
-    .join("");
-}
-
-function hanger(x, y, kind, fill, s = 0.62) {
-  return `<path d="M ${x} ${y - 160} q 0 -40 30 -40 q 30 0 30 30 q 0 25 -30 40 L ${x} ${y - 120} L ${x - 190} ${y - 20} L ${x + 190} ${y - 20} Z" fill="none" stroke="#6b5a46" stroke-width="7" stroke-linejoin="round"/>
-    ${place(kind, fill, x, y + 190, s)}`;
-}
-
-const editorial = [
-  {
-    file: "hero.jpg",
-    w: 2400,
-    h: 1600,
-    svg: scene(
-      2400,
-      1600,
-      "#33433A",
-      `${place("sweater", "#1F2838", 1480, 540, 0.6, -8)}${place("jacket", "#E4DCC8", 1900, 500, 0.7, 4)}`,
-    ),
-  },
-  {
-    file: "collection.jpg",
-    w: 1600,
-    h: 2000,
-    svg: scene(
-      1600,
-      2000,
-      "#E2D9CA",
-      foldedStack(800, 1500, ["#1F2838", "#EAE3D2", "#2C4236", "#B58C5E", "#8E8B86", "#F2EFE8", "#6B2B32"]),
-    ),
-  },
-  {
-    file: "histoire.jpg",
-    w: 1600,
-    h: 2000,
-    svg: scene(
-      1600,
-      2000,
-      "#D9CDB9",
-      `<path d="M 80 520 L 1520 520" stroke="#5a4a3a" stroke-width="10"/>
-       ${hanger(330, 640, "shirt", "#F2EFE8", 0.5)}${hanger(640, 640, "jacket", "#2D3E57", 0.5)}${hanger(950, 640, "overshirt", "#6D4C35", 0.5)}${hanger(1260, 640, "sweater", "#2C4236", 0.5)}`,
-    ),
-  },
-  {
-    file: "atelier.jpg",
-    w: 2400,
-    h: 1500,
-    svg: scene(
-      2400,
-      1500,
-      "#E6DDCE",
-      [
-        ["#1F2838", 700, 820],
-        ["#B58C5E", 1080, 900],
-        ["#EAE3D2", 1440, 800],
-        ["#2C4236", 1800, 900],
-      ]
-        .map(
-          ([c, x, y]) => `<g filter="url(#shadow)"><circle cx="${x}" cy="${y}" r="210" fill="${c}"/></g>
-          ${[170, 130, 90, 50].map((r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${lineColor(c)}" stroke-width="2" opacity="0.6"/>`).join("")}
-          <circle cx="${x}" cy="${y}" r="26" fill="#8a7458"/>`,
-        )
-        .join(""),
-    ),
-  },
-  {
-    file: "valeurs.jpg",
-    w: 1600,
-    h: 2000,
-    svg: scene(
-      1600,
-      2000,
-      "#E8E2D8",
-      `${place("trousers", "#CDBB9A", 820, 1080, 0.95, 3)}${place("shirt", "#B9CCDD", 760, 760, 0.7, -6)}`,
-    ),
-  },
-];
-
-const tones = ["#D8CCBA", "#CFC4B2", "#DDD3C3", "#D3C7B4"];
-tones.forEach((t, i) => {
-  editorial.push({
-    file: `cousin-${i + 1}.jpg`,
-    w: 1000,
-    h: 1250,
-    svg: scene(
-      1000,
-      1250,
-      t,
-      `<circle cx="500" cy="520" r="150" fill="${mix(t, "#000", 0.1)}"/><path d="M 200 1250 Q 210 790 500 760 Q 790 790 800 1250 Z" fill="${mix(t, "#000", 0.1)}"/>`,
-    ),
-  });
-});
-
-for (const e of editorial) {
-  if (await write(path.join(OUT_EDITO, e.file), e.svg, 80)) count++;
-}
-
 console.log(
-  `✓ ${count} image(s) générée(s)${count === 0 ? " (toutes existaient déjà — utilisez --force pour régénérer)" : ""}`,
+  `✓ ${count} image(s) provisoire(s) générée(s)${count === 0 ? " (toutes les photos existent déjà)" : ""}`,
 );
