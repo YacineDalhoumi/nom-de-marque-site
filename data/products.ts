@@ -95,6 +95,38 @@ export const products: Product[] = [
     featured: true,
     isNew: true,
   },
+  {
+    slug: "pull-arc",
+    name: "Arc",
+    type: "Pull",
+    category: "essentiels",
+    price: 59.99,
+    colors: [
+      {
+        name: "Blanc",
+        hex: "#F1EFEA",
+        images: ["/images/products/arc-blanc-1.jpg", "/images/products/arc-blanc-2.jpg"],
+      },
+      { name: "Noir", hex: "#1A1918", images: ["/images/products/arc-noir-1.jpg", "/images/products/arc-noir-2.jpg"] },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    images: ["/images/products/arc-blanc-1.jpg", "/images/products/arc-blanc-2.jpg"],
+    shortDescription: "Le pull manches longues avec l'Arc de Triomphe en relief dans le dos.",
+    description:
+      "Arc, c'est notre clin d'œil à Paris. Un pull léger à manches longues, sobre de face avec un simple « Inspired by Paris. » sur la poitrine. Dans le dos, un grand Arc de Triomphe en relief, à l'effet bouclette, qu'on a envie de toucher.",
+    composition: "95 % coton, 5 % Lycra",
+    details: [
+      "Col rond côtelé",
+      "Manches longues, poignets côtelés",
+      "Inscription « Inspired by Paris. » sur la poitrine",
+      "Arc de Triomphe en relief, effet bouclette, dans le dos",
+    ],
+    fit: "Coupe ample, épaules tombantes. Prenez votre taille habituelle.",
+    care: "Lavage en machine à 30 °C, sur l'envers. Pas de sèche-linge, ne pas repasser sur le motif.",
+    sizeGuide: "hauts",
+    featured: true,
+    isNew: true,
+  },
 ];
 
 /* ── Fonctions utilitaires (pas besoin de les modifier) ───────── */
