@@ -99,6 +99,22 @@ export const siteConfig = {
     host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
   },
 
+  /**
+   * Promotion affichée dans le bandeau du haut et appliquée automatiquement
+   * au panier et au paiement. Elle s'arrête toute seule à la date `endsAt`.
+   * Pour la couper avant : enabled: false.
+   */
+  promo: {
+    enabled: true,
+    percent: 10,
+    /** Nom affiché dans le panier */
+    name: "Offre de lancement",
+    /** Texte du bandeau */
+    banner: "Offre de lancement : −10 % sur tout le site jusqu'au 31 décembre",
+    /** Fin de l'offre (heure de Paris) */
+    endsAt: "2026-12-31T23:59:59+01:00",
+  },
+
   /** Menu principal */
   nav: [
     { label: "Boutique", href: "/boutique" },

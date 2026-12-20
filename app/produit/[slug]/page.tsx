@@ -11,6 +11,7 @@ import { SizeGuide } from "@/components/SizeGuide";
 import { ProductGrid } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
+import { PromoNote } from "@/components/PromoNote";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -89,6 +90,7 @@ export default async function ProductPage({ params }: PageProps<"/produit/[slug]
               <p className="eyebrow text-muted">{product.type}</p>
               <h1 className="mt-2 text-5xl lg:text-6xl">{product.name}</h1>
               <p className="mt-4 text-lg tabular-nums">{formatPrice(product.price)}</p>
+              <PromoNote price={product.price} />
               <p className="mt-5 max-w-md leading-relaxed text-muted">{product.shortDescription}</p>
 
               <div className="mt-8">

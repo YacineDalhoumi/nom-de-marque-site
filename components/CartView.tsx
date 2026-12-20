@@ -11,7 +11,7 @@ import { getColorImages } from "@/data/products";
 import { MinusIcon, PlusIcon } from "./Icons";
 
 export function CartView() {
-  const { lines, count, subtotal, shipping, total, ready, updateQuantity, removeItem } = useCart();
+  const { lines, count, subtotal, discount, shipping, total, ready, updateQuantity, removeItem } = useCart();
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -42,7 +42,7 @@ export function CartView() {
     );
   }
 
-  const remaining = siteConfig.shipping.freeFrom - subtotal;
+  const remaining = siteConfig.shipping.freeFrom - (subtotal - discount);
 
   return (
     <div className="container-page grid gap-12 pb-28 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-20">
@@ -128,6 +128,14 @@ export function CartView() {
             <dt>Sous-total</dt>
             <dd className="tabular-nums">{formatPrice(subtotal)}</dd>
           </div>
+          {discount > 0 && (
+            <div className="flex justify-between text-accent">
+              <dt>
+                {siteConfig.promo.name} (−{siteConfig.promo.percent} %)
+              </dt>
+              <dd className="tabular-nums">−{formatPrice(discount)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
             <dt>Livraison</dt>
             <dd className="tabular-nums">{shipping === 0 ? "Offerte" : formatPrice(shipping)}</dd>

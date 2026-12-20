@@ -73,7 +73,7 @@ export const products: Product[] = [
     name: "Love",
     type: "Sweat",
     category: "essentiels",
-    price: 89, // ← prix provisoire, à ajuster
+    price: 79.99,
     colors: [
       {
         name: "Noir",
@@ -86,7 +86,7 @@ export const products: Product[] = [
         images: ["/images/products/love-blanc-1.jpg", "/images/products/love-blanc-2.jpg"],
       },
     ],
-    sizes: TOPS,
+    sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/love-noir-1.jpg", "/images/products/love-noir-2.jpg"],
     shortDescription: "Le sweat à capuche ample, avec un grand cœur d'étiquettes cousu dans le dos.",
     description:

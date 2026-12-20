@@ -6,6 +6,7 @@
  */
 import { getProduct } from "@/data/products";
 import { shippingCost } from "@/lib/shipping";
+import { discountedPrice, isPromoActive } from "@/lib/promo";
 import { siteConfig } from "@/site.config";
 
 type IncomingItem = { slug: string; size: string; color: string; quantity: number };
@@ -32,7 +33,10 @@ export async function POST(request: Request) {
     return Response.json({ message }, { status: 400 });
   }
 
-  const subtotal = lines.reduce((s, l) => s + l.product.price * l.quantity, 0);
+  // Promotion en cours : la remise est appliquée sur le prix de chaque article
+  const promoActive = isPromoActive();
+  const unitPrice = (price: number) => discountedPrice(price, promoActive);
+  const subtotal = lines.reduce((s, l) => s + unitPrice(l.product.price) * l.quantity, 0);
   const shipping = shippingCost(subtotal);
 
   // 2. Paiement pas encore branché
@@ -70,9 +74,12 @@ export async function POST(request: Request) {
     const p = `line_items[${i}]`;
     params.set(`${p}[quantity]`, String(l.quantity));
     params.set(`${p}[price_data][currency]`, "eur");
-    params.set(`${p}[price_data][unit_amount]`, String(Math.round(l.product.price * 100)));
+    params.set(`${p}[price_data][unit_amount]`, String(Math.round(unitPrice(l.product.price) * 100)));
     params.set(`${p}[price_data][product_data][name]`, `${l.product.type} ${l.product.name}`);
-    params.set(`${p}[price_data][product_data][description]`, `${l.color} · Taille ${l.size}`);
+    params.set(
+      `${p}[price_data][product_data][description]`,
+      `${l.color} · Taille ${l.size}${promoActive ? ` · ${siteConfig.promo.name} −${siteConfig.promo.percent} %` : ""}`,
+    );
     params.set(`${p}[price_data][product_data][images][0]`, `${origin}${l.product.images[0]}`);
   });
 

@@ -99,6 +99,12 @@ Si une image ne change pas en local après remplacement, supprimez le dossier `.
 
 ---
 
+### Promotion (bandeau + remise automatique)
+
+Dans `site.config.ts`, bloc `promo` : pourcentage, texte du bandeau, date de fin (`endsAt`).
+La remise s'applique toute seule au panier et au paiement, et s'arrête à la date de fin.
+Pour la couper plus tôt : `enabled: false`. Après la date de fin, le bandeau reprend le message de livraison.
+
 ## 4. Mettre le site en ligne (Vercel)
 
 1. Créez un compte sur [github.com](https://github.com) et un dépôt (privé) ; envoyez-y ce dossier :

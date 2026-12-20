@@ -19,6 +19,8 @@ import {
 } from "react";
 import { getProduct, type Product } from "@/data/products";
 import { shippingCost } from "@/lib/shipping";
+import { promoDiscount } from "@/lib/promo";
+import { usePromoActive } from "@/lib/use-promo";
 
 const STORAGE_KEY = "cart:v1";
 const MAX_QTY = 10;
@@ -40,6 +42,8 @@ type CartContextValue = {
   lines: CartLine[];
   count: number;
   subtotal: number;
+  /** Remise de la promotion en cours (0 sinon) */
+  discount: number;
   shipping: number;
   total: number;
   ready: boolean;
@@ -133,26 +137,33 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => setItems(() => []), []);
 
+  const promoActive = usePromoActive();
+
   const value = useMemo<CartContextValue>(() => {
     const lines: CartLine[] = items.flatMap((i) => {
       const product = getProduct(i.slug);
       return product ? [{ ...i, key: lineKey(i), product, lineTotal: product.price * i.quantity }] : [];
     });
-    const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
-    const shipping = shippingCost(subtotal);
+    const subtotal = Math.round(lines.reduce((s, l) => s + l.lineTotal, 0) * 100) / 100;
+    const discount = promoDiscount(
+      lines.map((l) => ({ price: l.product.price, quantity: l.quantity })),
+      promoActive,
+    );
+    const shipping = shippingCost(subtotal - discount);
     return {
       lines,
       count: lines.reduce((s, l) => s + l.quantity, 0),
       subtotal,
+      discount,
       shipping,
-      total: subtotal + shipping,
+      total: Math.round((subtotal - discount + shipping) * 100) / 100,
       ready,
       addItem,
       updateQuantity,
       removeItem,
       clear,
     };
-  }, [items, ready, addItem, updateQuantity, removeItem, clear]);
+  }, [items, ready, promoActive, addItem, updateQuantity, removeItem, clear]);
 
   return (
     <CartContext.Provider value={value}>
