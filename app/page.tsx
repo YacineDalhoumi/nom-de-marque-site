@@ -120,7 +120,7 @@ export default function HomePage() {
               vêtements assez bien pensés pour qu&apos;on ait envie de se les transmettre.
             </p>
             <p className="mt-6 font-serif text-2xl italic leading-snug text-accent">
-              « Ce qu« Chaque pièce porte le prénom de l&apos;un des nôtres. »apos;on porte ensemble, on finit par se le transmettre. »
+              « Ce qu&apos;on porte ensemble, on finit par se le transmettre. »
             </p>
             <Link href="/notre-histoire" className="btn btn-outline mt-10">
               Lire notre histoire
