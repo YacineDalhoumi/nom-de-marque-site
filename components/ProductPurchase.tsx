@@ -3,11 +3,12 @@
 import { useState } from "react";
 import type { Product } from "@/data/products";
 import { useCart } from "@/lib/cart";
+import { useProductColor } from "@/components/ProductColor";
 
 /** Choix du coloris et de la taille + bouton « Ajouter au panier ». */
 export function ProductPurchase({ product }: { product: Product }) {
   const { addItem } = useCart();
-  const [color, setColor] = useState(product.colors[0]?.name ?? "");
+  const { color, setColor } = useProductColor();
   const [size, setSize] = useState<string | null>(product.sizes.length === 1 ? product.sizes[0] : null);
   const [error, setError] = useState(false);
   const [added, setAdded] = useState(false);

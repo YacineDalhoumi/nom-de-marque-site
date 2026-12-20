@@ -69,6 +69,14 @@ Les produits sont dans **`data/products.ts`**.
 4. Photos : déposez-les dans `public/images/products/` et indiquez leurs chemins dans `images`, par exemple
    `images: ["/images/products/chemise-rayee-1.jpg", "/images/products/chemise-rayee-2.jpg"]`.
    La 1re photo est la principale, **la 2e apparaît au survol** sur la boutique.
+5. Photos différentes par coloris (facultatif) : ajoutez `images` dans chaque coloris. Quand le client
+   choisit le coloris, la galerie et la photo du panier changent. Exemple réel : le produit `sweat-love`.
+   ```ts
+   colors: [
+     { name: "Noir", hex: "#1A1918", images: ["/images/products/love-noir-1.jpg", "/images/products/love-noir-2.jpg"] },
+     { name: "Blanc", hex: "#F1EDE4", images: ["/images/products/love-blanc-1.jpg", "/images/products/love-blanc-2.jpg"] },
+   ],
+   ```
 
 Le produit apparaît automatiquement dans la boutique, les filtres, le plan du site et Google.
 Catégories : liste `categories` en haut du même fichier. Guide des tailles : `components/SizeGuide.tsx`.

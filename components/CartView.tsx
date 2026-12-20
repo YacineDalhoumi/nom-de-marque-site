@@ -7,6 +7,7 @@ import { siteConfig } from "@/site.config";
 import { useCart } from "@/lib/cart";
 import { startCheckout } from "@/lib/checkout";
 import { formatPrice } from "@/lib/format";
+import { getColorImages } from "@/data/products";
 import { MinusIcon, PlusIcon } from "./Icons";
 
 export function CartView() {
@@ -58,7 +59,13 @@ export function CartView() {
                   href={`/produit/${l.product.slug}`}
                   className="relative aspect-[4/5] w-24 shrink-0 bg-sand sm:w-32"
                 >
-                  <Image src={l.product.images[0]} alt={name} fill sizes="128px" className="object-cover" />
+                  <Image
+                    src={getColorImages(l.product, l.color)[0]}
+                    alt={name}
+                    fill
+                    sizes="128px"
+                    className="object-cover"
+                  />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-4">

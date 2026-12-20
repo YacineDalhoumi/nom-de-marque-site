@@ -20,7 +20,12 @@ export const categories: { slug: CategorySlug; label: string }[] = [
   { slug: "accessoires", label: "Accessoires" },
 ];
 
-export type ProductColor = { name: string; hex: string };
+export type ProductColor = {
+  name: string;
+  hex: string;
+  /** Photos propres à ce coloris (facultatif) : la galerie change quand on choisit le coloris */
+  images?: string[];
+};
 
 export type Product = {
   /** Identifiant unique, utilisé dans l'adresse de la page */
@@ -63,6 +68,42 @@ const img = (slug: string) => [
 ];
 
 export const products: Product[] = [
+  {
+    slug: "sweat-love",
+    name: "Love",
+    type: "Sweat",
+    category: "essentiels",
+    price: 89, // ← prix provisoire, à ajuster
+    colors: [
+      {
+        name: "Noir",
+        hex: "#1A1918",
+        images: ["/images/products/love-noir-1.jpg", "/images/products/love-noir-2.jpg"],
+      },
+      {
+        name: "Blanc",
+        hex: "#F1EDE4",
+        images: ["/images/products/love-blanc-1.jpg", "/images/products/love-blanc-2.jpg"],
+      },
+    ],
+    sizes: TOPS,
+    images: ["/images/products/love-noir-1.jpg", "/images/products/love-noir-2.jpg"],
+    shortDescription: "Le sweat à capuche ample, avec un grand cœur d'étiquettes cousu dans le dos.",
+    description:
+      "Love, c'est notre première pièce, et elle parle de ce qui nous lie. Un sweat à capuche ample et doux, avec un petit carré brodé d'un cœur sur la poitrine. Dans le dos, des dizaines d'étiquettes cousues main dessinent un grand cœur, comme des mots qu'on se laisse entre cousins.",
+    composition: "70 % coton, 30 % polyester",
+    details: [
+      "Capuche doublée, poche kangourou",
+      "Patch cœur sur la poitrine",
+      "Grand cœur d'étiquettes cousues dans le dos",
+      "Bords côtes aux poignets et à la taille",
+    ],
+    fit: "Coupe ample, épaules tombantes. Prenez votre taille habituelle pour un tombé oversize, une taille en dessous pour un look plus ajusté.",
+    care: "Lavage en machine à 30 °C, sur l'envers. Pas de sèche-linge, pour préserver les étiquettes cousues.",
+    sizeGuide: "hauts",
+    featured: true,
+    isNew: true,
+  },
   {
     slug: "armand",
     name: "Armand",
@@ -393,6 +434,16 @@ export const products: Product[] = [
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
+}
+
+/** Photos à afficher pour un coloris donné (photos du coloris si elles existent, sinon celles du produit). */
+export function getColorImages(product: Product, colorName?: string) {
+  return product.colors.find((c) => c.name === colorName)?.images ?? product.images;
+}
+
+/** Toutes les photos d'un produit, tous coloris confondus (pour le référencement). */
+export function getAllImages(product: Product) {
+  return [...new Set([...product.images, ...product.colors.flatMap((c) => c.images ?? [])])];
 }
 
 export function getFeaturedProducts() {
