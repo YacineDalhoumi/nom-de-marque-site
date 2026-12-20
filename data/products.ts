@@ -96,9 +96,9 @@ export const products: Product[] = [
     isNew: true,
   },
   {
-    slug: "pull-arc",
+    slug: "longsleeve-arc",
     name: "Arc",
-    type: "Pull",
+    type: "Longsleeve",
     category: "essentiels",
     price: 59.99,
     colors: [
@@ -111,9 +111,9 @@ export const products: Product[] = [
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     images: ["/images/products/arc-blanc-1.jpg", "/images/products/arc-blanc-2.jpg"],
-    shortDescription: "Le pull manches longues avec l'Arc de Triomphe en relief dans le dos.",
+    shortDescription: "Le t-shirt manches longues avec l'Arc de Triomphe en relief dans le dos.",
     description:
-      "Arc, c'est notre clin d'œil à Paris. Un pull léger à manches longues, sobre de face avec un simple « Inspired by Paris. » sur la poitrine. Dans le dos, un grand Arc de Triomphe en relief, à l'effet bouclette, qu'on a envie de toucher.",
+      "Arc, c'est notre clin d'œil à Paris. Un t-shirt à manches longues, léger et souple, sobre de face avec un simple « Inspired by Paris. » sur la poitrine. Dans le dos, un grand Arc de Triomphe en relief, à l'effet bouclette, qu'on a envie de toucher.",
     composition: "95 % coton, 5 % Lycra",
     details: [
       "Col rond côtelé",
