@@ -127,6 +127,42 @@ export const products: Product[] = [
     featured: true,
     isNew: true,
   },
+  {
+    slug: "longsleeve-1974",
+    name: "1974",
+    type: "Longsleeve",
+    category: "essentiels",
+    price: 54.99,
+    colors: [
+      {
+        name: "Noir",
+        hex: "#1A1918",
+        images: ["/images/products/1974-noir-1.jpg", "/images/products/1974-noir-2.jpg"],
+      },
+      {
+        name: "Blanc",
+        hex: "#EEEAE1",
+        images: ["/images/products/1974-blanc-1.jpg", "/images/products/1974-blanc-2.jpg"],
+      },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    images: ["/images/products/1974-noir-1.jpg", "/images/products/1974-noir-2.jpg"],
+    shortDescription: "Le t-shirt manches longues avec « Paris 1974 » tagué à la bombe.",
+    description:
+      "1974, c'est Paris version graffiti. Un t-shirt à manches longues, léger et souple, avec « Paris 1974 » tagué en petit sur la poitrine et en grand dans le dos, coulures comprises. Simple à porter, impossible à ne pas remarquer.",
+    composition: "95 % coton, 5 % Lycra",
+    details: [
+      "Col rond côtelé",
+      "Manches longues",
+      "« Paris 1974 » effet graffiti sur la poitrine",
+      "Grand « Paris 1974 » effet graffiti dans le dos",
+    ],
+    fit: "Coupe droite, légèrement ample. Prenez votre taille habituelle.",
+    care: "Lavage en machine à 30 °C, sur l'envers. Pas de sèche-linge, ne pas repasser sur l'imprimé.",
+    sizeGuide: "hauts",
+    featured: true,
+    isNew: true,
+  },
 ];
 
 /* ── Fonctions utilitaires (pas besoin de les modifier) ───────── */
