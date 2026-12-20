@@ -37,7 +37,7 @@ export function Footer() {
         <div className="space-y-6">
           <Logo className="h-14" />
           <p className="max-w-xs text-sm leading-relaxed text-cream/60">
-            Une maison de famille depuis {siteConfig.foundedYear}. {siteConfig.tagline}
+            Une marque de famille depuis {siteConfig.foundedYear}. {siteConfig.tagline}
           </p>
           <SocialLinks />
         </div>

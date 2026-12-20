@@ -7,16 +7,15 @@ import { ShopView } from "@/components/ShopView";
 
 export const metadata: Metadata = {
   title: "Boutique",
-  description:
-    "Chemises, maille, pantalons, vestes et essentiels : toute la collection de prêt-à-porter classique, en matières naturelles.",
+  description: "Toute la collection : sweats et pièces streetwear, pensés entre cousins.",
   alternates: { canonical: "/boutique" },
 };
 
 export default function ShopPage() {
   return (
     <>
-      <PageHeader eyebrow="Collection Hiver" title="La boutique">
-        Des pièces simples et bien faites, pensées pour être portées longtemps, puis transmises.
+      <PageHeader eyebrow="Première collection" title="La boutique">
+        Des pièces pensées entre cousins, à porter tous les jours, puis à se passer.
       </PageHeader>
       {/* Les filtres lisent l'adresse (?categorie=…) : en attendant, toute la collection s'affiche */}
       <Suspense

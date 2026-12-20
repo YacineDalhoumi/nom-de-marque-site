@@ -43,10 +43,10 @@ export const siteConfig = {
   /** Slogan affiché sur la grande image d'accueil */
   slogan: "Des vêtements qu'on se transmet.",
   /** Phrase courte sous le slogan */
-  tagline: "Prêt-à-porter classique, pensé en famille et fait pour durer.",
+  tagline: "Streetwear parisien, pensé entre cousins.",
   /** Description utilisée par Google et les réseaux sociaux */
   description:
-    "Maison de prêt-à-porter fondée par une famille de cousins. Chemises, maille, pantalons et vestes classiques, sobres et durables.",
+    "Marque de streetwear fondée par une famille de cousins. Des sweats et des pièces du quotidien, avec toujours un détail qui raconte quelque chose.",
   /** Adresse du site une fois en ligne (sans « / » final) */
   url: "https://www.maisonsaintlouis.fr", // adresse provisoire, à confirmer
   /** Année de création, affichée dans « Notre histoire » et le pied de page */

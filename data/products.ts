@@ -81,7 +81,7 @@ export const products: Product[] = [
     images: ["/images/products/love-noir-1.jpg", "/images/products/love-noir-2.jpg"],
     shortDescription: "Le sweat à capuche ample, avec un grand cœur d'étiquettes cousu dans le dos.",
     description:
-      "Love, c'est notre première pièce, et elle parle de ce qui nous lie. Un sweat à capuche ample et doux, avec un petit carré brodé d'un cœur sur la poitrine. Dans le dos, des dizaines d'étiquettes cousues main dessinent un grand cœur, comme des mots qu'on se laisse entre cousins.",
+      "Love, c'est notre première pièce, et elle parle de ce qui nous lie. Un sweat à capuche ample et doux, avec un petit carré brodé d'un cœur sur la poitrine. Dans le dos, des dizaines d'étiquettes cousues dessinent un grand cœur, comme des mots qu'on se laisse entre cousins.",
     composition: "70 % coton, 30 % polyester",
     details: [
       "Capuche doublée, poche kangourou",

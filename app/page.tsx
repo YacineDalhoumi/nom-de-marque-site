@@ -17,11 +17,17 @@ export const metadata: Metadata = {
 const collectionLinks = getActiveCategories().map((c) => ({ label: c.label, href: `/boutique?categorie=${c.slug}` }));
 
 const promises = [
-  { title: "Des matières naturelles", text: "Laine mérinos, coton biologique, lin européen : choisies pour durer." },
-  { title: "Fabriqué au Portugal", text: "Dans des ateliers familiaux que nous connaissons par leur prénom." },
+  {
+    title: `Livraison en ${siteConfig.shipping.delay}`,
+    text: `Offerte dès ${siteConfig.shipping.freeFrom} € d'achat.`,
+  },
   {
     title: `Retours sous ${siteConfig.shipping.returnDays} jours`,
-    text: `Livraison offerte dès ${siteConfig.shipping.freeFrom} €, retours simples et gratuits.`,
+    text: "Simples et gratuits, si la taille ne vous va pas.",
+  },
+  {
+    title: "Une marque de famille",
+    text: "Derrière chaque commande, il y a l'un de nous. On répond à tous vos messages.",
   },
 ];
 
@@ -55,7 +61,7 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent md:bg-gradient-to-r md:from-ink/50 md:via-ink/10" />
         <div className="container-page relative flex h-full flex-col justify-end pb-14 text-cream sm:pb-20">
-          <p className="eyebrow animate-fade-in mb-5 text-cream/80">Collection Hiver {siteConfig.foundedYear}</p>
+          <p className="eyebrow animate-fade-in mb-5 text-cream/80">Première collection</p>
           <h1 className="animate-fade-in max-w-3xl text-[2.9rem] leading-[1] [animation-delay:200ms] sm:text-7xl lg:text-8xl">
             {siteConfig.slogan}
           </h1>
@@ -86,11 +92,10 @@ export default function HomePage() {
         </Reveal>
         <Reveal delay={150} className="md:max-w-md">
           <p className="eyebrow mb-5 text-muted">La collection</p>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl">Les pièces de toujours</h2>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl">Tout a commencé avec un sweat</h2>
           <p className="mt-6 leading-relaxed text-muted">
-            Une chemise qu&apos;on reprend chaque matin, un pull qu&apos;on prête à son frère, un pantalon qui va avec
-            tout. Notre collection est courte, et c&apos;est voulu : nous préférons quelques pièces justes à une
-            garde-robe de passage.
+            Love, notre première pièce, porte dans le dos un grand cœur d&apos;étiquettes cousues : des mots qu&apos;on
+            se laisse entre cousins. Les prochaines pièces arriveront une à une, sans se presser.
           </p>
           <ul className="mt-10 border-t border-stone/50">
             {collectionLinks.map((l) => (
@@ -115,9 +120,9 @@ export default function HomePage() {
             <p className="eyebrow mb-5 text-muted">Notre histoire</p>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl">Une affaire de famille</h2>
             <p className="mt-6 leading-relaxed text-ink/80">
-              Nous sommes cousins. Nous avons grandi dans la même maison de vacances, porté les pulls des aînés et
-              hérité des vestes de nos grands-pères. {siteConfig.name} est née de cette idée simple : faire des
-              vêtements assez bien pensés pour qu&apos;on ait envie de se les transmettre.
+              Nous sommes cousins. Nous avons grandi ensemble, piqué les sweats des plus grands et copié le style les
+              uns des autres. {siteConfig.name} est née de cette idée simple : créer ensemble les vêtements qu&apos;on a
+              envie de porter, et de se passer.
             </p>
             <p className="mt-6 font-serif text-2xl italic leading-snug text-accent">
               « Ce qu&apos;on porte ensemble, on finit par se le transmettre. »
@@ -172,8 +177,7 @@ export default function HomePage() {
           <p className="eyebrow mb-5 text-muted">La lettre de famille</p>
           <h2 className="text-4xl sm:text-5xl">Restons en contact</h2>
           <p className="mb-10 mt-5 leading-relaxed text-muted">
-            Une lettre par mois, pas davantage : les nouvelles pièces, les coulisses des ateliers et quelques histoires
-            de famille.
+            Une lettre par mois, pas davantage : les nouvelles pièces, les coulisses et quelques histoires de famille.
           </p>
           <NewsletterForm />
           <p className="mt-4 text-xs text-muted">

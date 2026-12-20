@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Prêt-à-porter classique, pensé en famille`,
+    default: `${siteConfig.name} — Streetwear parisien, pensé entre cousins`,
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Notre histoire",
-  description: `${siteConfig.name} est une maison fondée par des cousins : une histoire de transmission, d'esprit de famille et de vêtements faits pour durer.`,
+  description: `${siteConfig.name} est une marque de streetwear fondée par des cousins : l'esprit de famille, porté au quotidien.`,
   alternates: { canonical: "/notre-histoire" },
 };
 
@@ -15,20 +15,20 @@ export const metadata: Metadata = {
 const cousins = [
   {
     name: "[Prénom]",
-    role: "Le dessin et les matières",
-    quote: "Je dessine des vêtements que j'aurais aimé trouver dans l'armoire de mon grand-père.",
+    role: "Le style et les collections",
+    quote: "Je dessine les pièces que j'aurais voulu trouver quand j'avais quinze ans.",
     image: "/images/editorial/cousin-1.jpg",
   },
   {
     name: "[Prénom]",
-    role: "Les ateliers",
-    quote: "Je passe mes semaines au Portugal, entre les métiers à tricoter et les tables de coupe.",
+    role: "La production",
+    quote: "Je suis chaque pièce, de l'échantillon jusqu'au carton d'expédition.",
     image: "/images/editorial/cousin-2.jpg",
   },
   {
     name: "[Prénom]",
-    role: "La maison et vous",
-    quote: "Je réponds à chacun de vos messages comme on répond à une lettre de famille.",
+    role: "Les réseaux et vous",
+    quote: "Je réponds à chacun de vos messages, en DM comme par e-mail.",
     image: "/images/editorial/cousin-3.jpg",
   },
   {
@@ -41,16 +41,16 @@ const cousins = [
 
 const values = [
   {
-    title: "La transmission",
-    text: "Nous faisons des vêtements qu'on garde longtemps et qu'on finit par donner. C'est notre manière de mesurer la qualité.",
+    title: "L'esprit de famille",
+    text: "Chaque pièce est pensée à plusieurs. Si elle ne plaît pas à tous les cousins, elle ne sort pas.",
   },
   {
-    title: "Le juste nécessaire",
-    text: "Une collection courte, renouvelée lentement. Pas de soldes permanentes, pas de nouveautés chaque semaine : des pièces justes, au juste prix.",
+    title: "Le détail qui compte",
+    text: "Un patch, une étiquette, une coupe : nos pièces restent simples, mais elles ont toujours quelque chose à raconter.",
   },
   {
-    title: "Le savoir-faire",
-    text: "Des matières naturelles choisies une à une, et des ateliers familiaux au Portugal avec qui nous travaillons main dans la main.",
+    title: "Prendre notre temps",
+    text: "Peu de pièces, sorties une à une. On préfère un sweat qu'on porte tout l'hiver à dix qu'on oublie.",
   },
   {
     title: "La proximité",
@@ -63,7 +63,7 @@ export default function StoryPage() {
     <>
       <PageHeader eyebrow="Notre histoire" title="Une affaire de famille">
         {siteConfig.name} est née autour d&apos;une grande table de famille, entre cousins qui partageaient déjà tout, à
-        commencer par leurs pulls.
+        commencer par leurs sweats.
       </PageHeader>
 
       <Reveal className="relative aspect-[4/3] w-full overflow-hidden bg-sand sm:aspect-[16/7]">
@@ -85,17 +85,17 @@ export default function StoryPage() {
         </Reveal>
         <Reveal delay={150} className="space-y-5 leading-relaxed text-ink/80">
           <p>
-            Nous avons grandi ensemble, l&apos;été, dans la maison de nos grands-parents. Les plus jeunes héritaient des
-            pulls des plus grands, les chemises passaient d&apos;un cousin à l&apos;autre, et la veste de travail de
-            notre arrière-grand-père a fini par faire le tour de toute la famille.
+            Nous avons grandi ensemble, entre les étés chez nos grands-parents et les sorties entre cousins. Les plus
+            jeunes héritaient des sweats des plus grands, les baskets passaient de l&apos;un à l&apos;autre, et chacun
+            finissait par piquer le style de l&apos;autre.
           </p>
           <p>
-            Ces vêtements-là avaient une chose en commun : ils étaient faits pour durer. Simples, bien coupés, dans de
-            belles matières. Des années plus tard, nous ne trouvions plus d&apos;équivalent sans tomber dans le luxe ou
-            dans la mode jetable.
+            Nous avons toujours aimé les mêmes vêtements : amples, confortables, avec un détail qui raconte quelque
+            chose. Comme nous ne trouvions pas exactement ce que nous cherchions, nous avons décidé de le faire.
           </p>
           <p>
-            En {siteConfig.foundedYear}, nous avons décidé de les faire nous-mêmes, sans oublier d&apos;où nous venons.
+            En {siteConfig.foundedYear}, {siteConfig.name} est née : une marque de streetwear, pensée en famille, sans
+            oublier d&apos;où nous venons.
           </p>
         </Reveal>
       </section>
@@ -171,8 +171,8 @@ export default function StoryPage() {
             « Faire des vêtements que nos enfants auront envie de nous emprunter. »
           </blockquote>
           <p className="mx-auto mt-8 max-w-xl leading-relaxed text-cream/75">
-            Grandir lentement, rester indépendants, garder un lien direct avec les ateliers et avec vous. Et dans vingt
-            ans, que nos pièces se transmettent encore.
+            Grandir à notre rythme, rester indépendants, garder un lien direct avec vous. Et dans vingt ans, que nos
+            pièces se portent encore.
           </p>
           <Link href="/boutique" className="btn btn-light mt-12">
             Découvrir la collection
