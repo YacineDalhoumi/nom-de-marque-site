@@ -9,7 +9,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-export type CategorySlug = "chemises" | "maille" | "pantalons" | "vestes" | "essentiels" | "accessoires";
+export type CategorySlug = "chemises" | "maille" | "pantalons" | "vestes" | "essentiels" | "ensembles" | "accessoires";
 
 export const categories: { slug: CategorySlug; label: string }[] = [
   { slug: "chemises", label: "Chemises" },
@@ -17,6 +17,7 @@ export const categories: { slug: CategorySlug; label: string }[] = [
   { slug: "pantalons", label: "Pantalons" },
   { slug: "vestes", label: "Vestes" },
   { slug: "essentiels", label: "T-shirts & sweats" },
+  { slug: "ensembles", label: "Ensembles" },
   { slug: "accessoires", label: "Accessoires" },
 ];
 
@@ -159,6 +160,53 @@ export const products: Product[] = [
     ],
     fit: "Coupe droite, légèrement ample. Prenez votre taille habituelle.",
     care: "Lavage en machine à 30 °C, sur l'envers. Pas de sèche-linge, ne pas repasser sur l'imprimé.",
+    sizeGuide: "hauts",
+    featured: true,
+    isNew: true,
+  },
+  {
+    slug: "ensemble-etoile",
+    name: "Étoile",
+    type: "Ensemble",
+    category: "ensembles",
+    price: 99.99,
+    colors: [
+      {
+        name: "Noir",
+        hex: "#1A1918",
+        images: [
+          "/images/products/etoile-noir-1.jpg",
+          "/images/products/etoile-noir-2.jpg",
+          "/images/products/etoile-noir-3.jpg",
+          "/images/products/etoile-noir-4.jpg",
+          "/images/products/etoile-noir-5.jpg",
+        ],
+      },
+      {
+        name: "Gris",
+        hex: "#CFD0CF",
+        images: [
+          "/images/products/etoile-gris-1.jpg",
+          "/images/products/etoile-gris-2.jpg",
+          "/images/products/etoile-gris-3.jpg",
+          "/images/products/etoile-gris-4.jpg",
+        ],
+      },
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    images: ["/images/products/etoile-noir-1.jpg", "/images/products/etoile-noir-2.jpg"],
+    shortDescription: "L'ensemble haut manches longues et pantalon à bandes, avec sa double étoile en relief.",
+    description:
+      "Étoile, c'est l'ensemble qu'on enfile sans réfléchir et qui fait son effet. Un haut à manches longues et un pantalon droit assortis, rayés de bandes contrastées le long des bras et des jambes, avec une double étoile en relief sur la poitrine et sur la cuisse. Ensemble ou séparément, il se porte partout.",
+    composition: "95 % coton, 5 % Lycra",
+    details: [
+      "Ensemble deux pièces : haut manches longues et pantalon",
+      "Bandes contrastées le long des manches et des jambes",
+      "Double étoile en relief sur la poitrine et sur la cuisse",
+      "Pantalon à taille élastique avec cordon, poches latérales, jambe droite",
+    ],
+    fit: "Coupe ample, épaules tombantes, pantalon à jambe droite. Le haut et le pantalon sont de la même taille : prenez votre taille habituelle.",
+    care: "Lavage en machine à 30 °C, sur l'envers. Pas de sèche-linge, ne pas repasser sur les étoiles.",
     sizeGuide: "hauts",
     featured: true,
     isNew: true,
