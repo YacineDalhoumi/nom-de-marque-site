@@ -230,10 +230,10 @@ export const products: Product[] = [
     images: ["/images/products/xox-bleu-1.jpg", "/images/products/xox-bleu-2.jpg"],
     shortDescription: "Le pull en maille duveteuse, avec un grand « XOX » tricoté sur la poitrine.",
     description:
-      "XOX, c'est le pull qu'on remarque de loin. Une maille douce à poils longs, effet duveteux, et un grand « XOX » tricoté en couleur contrastée sur la poitrine. Le dos reste uni, pour laisser parler le devant.",
+      "XOX, c'est le pull qu'on remarque de loin. Une maille douce, effet duveteux, et un grand « XOX » tricoté en couleur contrastée sur la poitrine. Le dos reste uni, pour laisser parler le devant.",
     composition: "50 % polyester, 50 % acrylique",
     details: [
-      "Maille duveteuse à poils longs",
+      "Maille douce, effet duveteux",
       "Motif « XOX » tricoté sur la poitrine, en couleur contrastée",
       "Col rond côtelé",
       "Bords côtes aux poignets et à la taille",
