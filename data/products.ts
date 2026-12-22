@@ -211,6 +211,39 @@ export const products: Product[] = [
     featured: true,
     isNew: true,
   },
+  {
+    slug: "pull-xox",
+    name: "XOX",
+    type: "Pull",
+    category: "maille",
+    price: 74.99,
+    colors: [
+      { name: "Bleu", hex: "#2F6FD6", images: ["/images/products/xox-bleu-1.jpg", "/images/products/xox-bleu-2.jpg"] },
+      { name: "Rose", hex: "#E7A6BA", images: ["/images/products/xox-rose-1.jpg", "/images/products/xox-rose-2.jpg"] },
+      {
+        name: "Beige",
+        hex: "#D9CDB8",
+        images: ["/images/products/xox-beige-1.jpg", "/images/products/xox-beige-2.jpg"],
+      },
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    images: ["/images/products/xox-bleu-1.jpg", "/images/products/xox-bleu-2.jpg"],
+    shortDescription: "Le pull en maille duveteuse, avec un grand « XOX » tricoté sur la poitrine.",
+    description:
+      "XOX, c'est le pull qu'on remarque de loin. Une maille douce à poils longs, effet duveteux, et un grand « XOX » tricoté en couleur contrastée sur la poitrine. Le dos reste uni, pour laisser parler le devant.",
+    composition: "50 % polyester, 50 % acrylique",
+    details: [
+      "Maille duveteuse à poils longs",
+      "Motif « XOX » tricoté sur la poitrine, en couleur contrastée",
+      "Col rond côtelé",
+      "Bords côtes aux poignets et à la taille",
+    ],
+    fit: "Coupe ample, épaules tombantes. Prenez votre taille habituelle.",
+    care: "Lavage à 30 °C, programme délicat, sur l'envers. Séchage à plat, pas de sèche-linge.",
+    sizeGuide: "hauts",
+    featured: true,
+    isNew: true,
+  },
 ];
 
 /* ── Fonctions utilitaires (pas besoin de les modifier) ───────── */
